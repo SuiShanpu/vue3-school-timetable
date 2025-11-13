@@ -1,0 +1,22 @@
+
+:root {
+  --g-font-family: Open Sans, Helvetica Neue, Helvetica, PingFangTC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial,
+  sans-serif;
+  --g-background: #f2f3f5;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--g-font-family);
+}
+
+#shanpu {
+  width: 100%;
+  height: 100%;
+  background-color: var(--g-background);
+}
