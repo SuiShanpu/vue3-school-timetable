@@ -8,16 +8,44 @@ const router = createRouter({
       component: () => import("@/views/Layout.vue"),
       children: [
         {
-          path: "/timetable/v1",
-          component: () => import("@/views/timetable/TimetableV1.vue"),
+          path: "",
+          component: () => import("@/views/Home.vue"),
         },
         {
-          path: "/timetable/v2",
-          component: () => import("@/views/timetable/TimetableV2.vue"),
+          path: "bad",
+          component: () => import("@/views/CodingBad.vue"),
+          children: [
+            {
+              path: "v1",
+              component: () => import("@/views/coding-bad/TimetableV1.vue"),
+            },
+            {
+              path: "v2",
+              component: () => import("@/views/coding-bad/TimetableV2.vue"),
+            },
+            {
+              path: "v3",
+              component: () => import("@/views/coding-bad/TimetableV3.vue"),
+            },
+          ]
         },
         {
-          path: "/timetable/v3",
-          component: () => import("@/views/timetable/TimetableV3.vue"),
+          path: "good",
+          component: () => import("@/views/CodingGood.vue"),
+          children: [
+            {
+              path: "v1",
+              component: () => import("@/views/coding-bad/TimetableV1.vue"),
+            },
+            {
+              path: "v2",
+              component: () => import("@/views/coding-bad/TimetableV2.vue"),
+            },
+            {
+              path: "v3",
+              component: () => import("@/views/coding-bad/TimetableV3.vue"),
+            },
+          ]
         },
       ]
     },

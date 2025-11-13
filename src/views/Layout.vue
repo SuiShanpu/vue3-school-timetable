@@ -10,19 +10,29 @@ import { useRouter } from "vue-router";
 
 const router = useRouter();
 
-const listData = [
-  { id: "listItem_1", name: "基础版", path: "/timetable/v1" },
-  { id: "listItem_2", name: "周月切换", path: "/timetable/v2" },
-  { id: "listItem_3", name: "分页签", path: "/timetable/v3" },
+const navData = [
+  { id: "navItem_bad", name: "坏编码", path: "/bad/v1" },
+  { id: "navItem_good", name: "好编码", path: "/good/v1" },
+  { id: "navItem_other", name: "其他", path: "/timetable/v3" },
 ]
 
-const currItem = ref("");
+const currNav = ref("");
 
 /**
- * 事件: 点击菜单
+ * 事件: 回到首页
  */
-function onClickMenu(item) {
-  currItem.value = item.id;
+function toHome() {
+  currNav.value = "";
+  router.push({ path: "/" });
+}
+
+/**
+ * 事件: 点击导航项
+ */
+function onClickNav(item) {
+  if (currNav.value == item.id) return;
+
+  currNav.value = item.id;
   router.push({ path: item.path });
 }
 </script>
@@ -30,17 +40,17 @@ function onClickMenu(item) {
 <template>
   <div class="layout">
     <header class="layout-header">
-      <div class="trademark">
+      <div class="trademark" @click="toHome">
         <img class="logo" src="@/assets/shanLogo.png" alt="shan" />
         <span class="name">山课堂</span>
       </div>
       <div class="nav">
         <ul class="list">
           <li 
-            v-for="(item, index) in listData" 
+            v-for="(item, index) in navData" 
             class="item"
-            :class="{'active': item.id == currItem}"
-            @click="onClickMenu(item)"
+            :class="{'active': item.id == currNav}"
+            @click="onClickNav(item)"
           >{{ item.name }}</li>
         </ul>
         <div class="profile">
@@ -48,13 +58,13 @@ function onClickMenu(item) {
         </div>
       </div>
     </header>
-    <mian class="layout-main">
+    <main class="layout-main">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" />
         </transition>
       </router-view>
-    </mian>
+    </main>
   </div>
 </template>
 
@@ -78,11 +88,14 @@ function onClickMenu(item) {
 
   // 商标
   .trademark {
-    width: 204px;
+    width: 180px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     column-gap: 4px;
+    border-right: 1px solid #e5ecf0;
+    cursor: pointer;
 
     .logo {
       width: 28px;
@@ -134,8 +147,9 @@ function onClickMenu(item) {
   }
 }
 .layout-main {
+  position: relative;
   flex-grow: 1;
   width: 100%;
-  overflow-y: auto;
+  overflow: hidden;
 }
 </style>
