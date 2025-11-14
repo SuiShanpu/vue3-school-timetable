@@ -31,8 +31,8 @@ function onClickMenu(item) {
 </script> 
 
 <template>
-  <div class="codeing-bad">
-    <div class="side-menu-wrap">
+  <div class="page-codeing-bad">
+    <div class="page-side-wrap">
       <div class="side-menu">
         <div 
           class="menu-item" 
@@ -42,7 +42,7 @@ function onClickMenu(item) {
         >{{ item.name }}</div>
       </div>
     </div>
-    <div class="content">
+    <div class="page-container-wrap">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" />
@@ -53,27 +53,26 @@ function onClickMenu(item) {
 </template>
 
 <style lang='less' scoped>
-.codeing-bad {
+.page-codeing-bad {
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: row;
 }
-.content {
-  flex-grow: 1;
-  overflow: auto;
-  padding: 16px;
+.page-container-wrap {
+  flex: auto 1 0;
 }
 // 菜单
-.side-menu-wrap {
+.page-side-wrap {
+  flex: 180px 0 0;
   position: sticky;
   top: 0px;
-  width: 180px;
   height: 100%;
   overflow-y: auto;
   background-color: #fff;
   border-right: 1px solid #e5ecf0;
 }
+
 .menu-item {
   width: 100%;
   padding: 12px 16px;

@@ -5,24 +5,41 @@
 -->
 
 <script setup>
-import { ref, reactive, computed, watch } from "vue";
+import { ref, onMounted, computed, watch } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
 
 const navData = [
-  { id: "navItem_bad", name: "坏编码", path: "/bad/v1" },
-  { id: "navItem_good", name: "好编码", path: "/good/v1" },
-  { id: "navItem_other", name: "其他", path: "/timetable/v3" },
+  { id: "nav_home", name: "首页", path: "/home" },
+  { id: "nav_example", name: "编码示例", path: "/example" },
+  { id: "nav_other", name: "其他", path: "/other" },
 ]
 
-const currNav = ref("");
+const currNav = ref(navData[0].id);
+setNavHigtlight();
+
+/**
+ * 生命周期
+ */
+onMounted(() => {
+});
+
+
+/**
+ * 描述: 设置导航项高亮
+ */
+function setNavHigtlight() {
+  const pathArr = window.location.pathname.split("/");
+  currNav.value = pathArr[1] ? `nav_${pathArr[1]}` : navData[0].id;
+}
+
 
 /**
  * 事件: 回到首页
  */
 function toHome() {
-  currNav.value = "";
+  currNav.value = navData[0].id;
   router.push({ path: "/" });
 }
 
@@ -60,9 +77,7 @@ function onClickNav(item) {
     </header>
     <main class="layout-main">
       <router-view v-slot="{ Component }">
-        <transition name="fade" mode="out-in">
-          <component :is="Component" />
-        </transition>
+        <component :is="Component" />
       </router-view>
     </main>
   </div>
@@ -72,6 +87,7 @@ function onClickNav(item) {
 .layout {
   width: 100%;
   height: 100%;
+
   display: flex;
   flex-flow: column nowrap;
   align-items: stretch;
@@ -115,13 +131,15 @@ function onClickNav(item) {
   // 菜单
   .list {
     height: 100%;
+    margin: 0 var(--g-middle-gap);
+    padding: 0;
     display: flex;
+    column-gap: var(--g-middle-gap);
     align-items: center;
     justify-content: space-between;
 
     .item {
       height: 100%;
-      margin: 0 12px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -138,7 +156,7 @@ function onClickNav(item) {
   }
   // 个人信息
   .profile {
-    margin-right: 24px;
+    margin-right: var(--g-middle-gap);
 
     .photo {
       width: 36px;
@@ -148,8 +166,8 @@ function onClickNav(item) {
 }
 .layout-main {
   position: relative;
-  flex-grow: 1;
+  flex: auto;
   width: 100%;
-  overflow: hidden;
+  height: calc(100% - 60px);
 }
 </style>

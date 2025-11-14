@@ -9,41 +9,40 @@ const router = createRouter({
       children: [
         {
           path: "",
-          component: () => import("@/views/Home.vue"),
+          component: () => import("@/views/home/Home.vue"),
         },
         {
-          path: "bad",
-          component: () => import("@/views/CodingBad.vue"),
-          children: [
-            {
-              path: "v1",
-              component: () => import("@/views/coding-bad/TimetableV1.vue"),
-            },
-            {
-              path: "v2",
-              component: () => import("@/views/coding-bad/TimetableV2.vue"),
-            },
-            {
-              path: "v3",
-              component: () => import("@/views/coding-bad/TimetableV3.vue"),
-            },
-          ]
+          path: "/home",
+          component: () => import("@/views/home/Home.vue"),
         },
         {
-          path: "good",
-          component: () => import("@/views/CodingGood.vue"),
+          path: "/example",
+          component: () => import("@/views/example/Example.vue"),
           children: [
             {
-              path: "v1",
-              component: () => import("@/views/coding-bad/TimetableV1.vue"),
+              path: "",
+              redirect: "/example/home",
             },
             {
-              path: "v2",
-              component: () => import("@/views/coding-bad/TimetableV2.vue"),
+              path: "home",
+              component: () => import("@/views/home/Home.vue"),
             },
             {
-              path: "v3",
-              component: () => import("@/views/coding-bad/TimetableV3.vue"),
+              path: "bad",
+              children: [
+                {
+                  path: "v1",
+                  component: () => import("@/views/example/coding-bad/TimetableV1.vue"),
+                },
+                {
+                  path: "v2",
+                  component: () => import("@/views/example/coding-bad/TimetableV2.vue"),
+                },
+                {
+                  path: "v3",
+                  component: () => import("@/views/example/coding-bad/TimetableV3.vue"),
+                },
+              ]
             },
           ]
         },

@@ -2,7 +2,18 @@
 :root {
   --g-font-family: Open Sans, Helvetica Neue, Helvetica, PingFangTC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial,
   sans-serif;
+
   --g-background: #f2f3f5;
+
+  --g-big-gap: 32px;
+  --g-middle-gap: 24px;
+  --g-small-gap: 16px;
+
+  --g-block-gap: 16px; /* 块元素之间 */ 
+  --g-inline-gap: 8px; /* 行内元素之间 */
+
+  --g-btn-gap: 8px;
+  --g-img-gap: 5px;
 }
 
 * {
