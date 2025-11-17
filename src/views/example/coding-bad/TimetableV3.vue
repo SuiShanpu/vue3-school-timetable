@@ -9,12 +9,32 @@
 <script setup>
 import { ref } from "vue";
 import CourseWeb from "../courses/CourseWeb.vue";
+import CourseApp from "../courses/CourseApp.vue";
 
+/******************      课程类型      ******************/
+
+// 课程类型
+const courseTypeData = [
+  {value: "web", title: "Web课表" },
+  {value: "app", title: "App课表" },
+]
+const currCourseType = ref(courseTypeData[0].value);
+
+/**
+ * 事件: 课程类型切换
+ */
+function onChangeCourseType(selected) {
+  const curr = courseTypeData.find(item => item.value == selected)
+  currCourseType.value = curr.value;
+}
+
+/******************      时间粒度      ******************/
+
+// 周月切换
 const dateTypeData = [
   {id: "week", text: "周" },
   {id: "month", text: "月" },
 ]
-
 const currDateType = ref(dateTypeData[0]);
 
 /**
@@ -22,7 +42,6 @@ const currDateType = ref(dateTypeData[0]);
  */
 function onClickDateType(selected) {
   const curr = dateTypeData.find(item => item.id == selected.key)
-  console.log("item:", curr);
   currDateType.value = curr;
 }
 </script>
@@ -31,7 +50,9 @@ function onClickDateType(selected) {
   <div class="codeing-bad-timetable">
     <div class="header">
       <div class="header-left">
-        <span class="header-btn">Web课表</span>
+        <a-segmented v-model:value="currCourseType" :options="courseTypeData" @change="onChangeCourseType">
+          <template #label="{title}">{{ title }}</template>
+        </a-segmented>
       </div>
       <div class="header-right">
         <a-dropdown>
@@ -51,7 +72,8 @@ function onClickDateType(selected) {
       </div>
     </div>
     <div class="content">
-      <CourseWeb :date-type="currDateType.id"></CourseWeb>
+      <CourseWeb v-show="currCourseType === 'web'" :date-type="currDateType.id"></CourseWeb>
+      <CourseApp v-show="currCourseType === 'app'" :date-type="currDateType.id"></CourseApp>
     </div>
     <div class="footer">
       <span class="page-size">1</span>

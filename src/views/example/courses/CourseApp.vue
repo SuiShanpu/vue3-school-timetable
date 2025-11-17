@@ -67,7 +67,7 @@ for (let index = 1; index < 31; index++) {
  * 顶部区横向滚动事件
  */
 function topRightScroll(e) {
-  const bottomRightBox = _props.dateType == 'month' ? "bottom right" : "bottom right";
+  const bottomRightBox = "app bottom right";
   if(document.getElementsByClassName(bottomRightBox).length) {
     document.getElementsByClassName(bottomRightBox)[0].scrollLeft = e.target.scrollLeft;
   }
@@ -77,7 +77,7 @@ function topRightScroll(e) {
  * 内容区横向滚动事件
  */
 function bottomRightScroll(e) {
-  const topRightBox = _props.dateType == 'month' ? "top right" : "top right";
+  const topRightBox = "app top right";
   if(document.getElementsByClassName(topRightBox).length) {
     document.getElementsByClassName(topRightBox)[0].scrollLeft = e.target.scrollLeft;
   }
@@ -85,13 +85,13 @@ function bottomRightScroll(e) {
 </script> 
 
 <template>
-  <div class="course-web">
+  <div class="course-app">
     <!-- 表头 -->
     <div class="table-top">
       <div class="top left">
-        <div class="top-left-cell">上课时间 / {{ _props.dateType }}</div>
+        <div class="top-left-cell">App上课时间 / {{ _props.dateType }}</div>
       </div>
-      <div class="top right" @scroll="topRightScroll">
+      <div class="app top right" @scroll="topRightScroll">
         <div class="right-row">
           <div class="top-right-cell" :class="dateType" v-for="day in (dateType == 'month' ? monthDays : weekDays)">{{ day.text }}</div>
         </div>
@@ -106,7 +106,7 @@ function bottomRightScroll(e) {
       </div>
 
       <!-- 数据 -->
-      <div class="bottom right" @scroll="bottomRightScroll">
+      <div class="app bottom right" @scroll="bottomRightScroll">
         <div class="right-row" v-for="hour in schoolHours">
           <div class="bottom-right-cell" :class="dateType" v-for="day in (dateType == 'month' ? monthDays : weekDays)">{{ dataSource[hour.id][day.id] }}</div>
         </div>
@@ -116,7 +116,7 @@ function bottomRightScroll(e) {
 </template>
 
 <style lang='less' scoped>
-.course-web {
+.course-app {
   width: 100%;
   height: 100%;
 }
