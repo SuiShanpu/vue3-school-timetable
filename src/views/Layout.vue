@@ -110,7 +110,7 @@ function onClickNav(item) {
     align-items: center;
     justify-content: center;
     column-gap: 4px;
-    border-right: 1px solid #e5ecf0;
+    border-right: 1px solid var(--g-primary-color);
     cursor: pointer;
 
     .logo {
@@ -118,7 +118,7 @@ function onClickNav(item) {
     }
     .name {
       font-size: 22px;
-      color: rgb(0, 166, 255);
+      color: var(--g-primary-color);
     }
   }
   // 导航
@@ -148,7 +148,7 @@ function onClickNav(item) {
       cursor: pointer;
     }
     .item.active {
-      color: #1e80ff;
+      color: var(--g-primary-color);
     }
     .item:hover {
       opacity: 0.8;
