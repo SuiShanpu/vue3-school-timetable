@@ -44,6 +44,23 @@ const router = createRouter({
                 },
               ]
             },
+            {
+              path: "good",
+              children: [
+                {
+                  path: "v1",
+                  component: () => import("@/views/example/coding-bad/TimetableV1.vue"),
+                },
+                {
+                  path: "v2",
+                  component: () => import("@/views/example/coding-bad/TimetableV1.vue"),
+                },
+                {
+                  path: "v3",
+                  component: () => import("@/views/example/coding-bad/TimetableV1.vue"),
+                },
+              ]
+            },
           ]
         },
       ]

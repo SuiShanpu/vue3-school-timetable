@@ -5,6 +5,19 @@
 -->
 
 <script setup>
+import { ref, computed } from 'vue';
+
+/**
+ * 父类的属性
+ */
+const _props = defineProps({
+  // 时间粒度
+  dateType: {
+    type: String,
+    default: "week",
+  },
+});
+
 const schoolHours = [
   {id: "am1", text: "8:00 - 9:50"},
   {id: "am2", text: "10:10 - 12:00"},
@@ -12,6 +25,7 @@ const schoolHours = [
   {id: "pm2", text: "16:10 - 18:00"},
 ]
 
+// 周粒度
 const weekDays = [
   {id: "mon", text: "周一"},
   {id: "tue", text: "周二"},
@@ -36,6 +50,38 @@ const dataSource = {
     "mon": "周一下午第two课", "tue": "周二下午第two课", "wed": "周三下午第two课", "thu": "周四下午第two课", "fri": "自习", "sat": "", "sun": "",
   }
 }
+
+// 月粒度
+const monthDays = [];
+for (let index = 1; index < 31; index++) {
+  const element = {id: `m${index}`, text: `${index}日`};
+  monthDays.push(element);
+
+  dataSource.am1[`m${index}`] = `${index}日上午第一课`;
+  dataSource.am2[`m${index}`] = `${index}日上午第1课`;
+  dataSource.pm1[`m${index}`] = `${index}日pm第1课`;
+  dataSource.pm2[`m${index}`] = `${index}日下午第two课`;
+}
+
+/**
+ * 顶部区横向滚动事件
+ */
+function topRightScroll(e) {
+  const bottomRightBox = _props.dateType == 'month' ? "bottom right" : "bottom right";
+  if(document.getElementsByClassName(bottomRightBox).length) {
+    document.getElementsByClassName(bottomRightBox)[0].scrollLeft = e.target.scrollLeft;
+  }
+}
+
+/**
+ * 内容区横向滚动事件
+ */
+function bottomRightScroll(e) {
+  const topRightBox = _props.dateType == 'month' ? "top right" : "top right";
+  if(document.getElementsByClassName(topRightBox).length) {
+    document.getElementsByClassName(topRightBox)[0].scrollLeft = e.target.scrollLeft;
+  }
+}
 </script> 
 
 <template>
@@ -43,11 +89,11 @@ const dataSource = {
     <!-- 表头 -->
     <div class="table-top">
       <div class="top left">
-        <div class="top-left-cell">上课时间</div>
+        <div class="top-left-cell">上课时间 / {{ _props.dateType }}</div>
       </div>
-      <div class="top right">
+      <div class="top right" @scroll="topRightScroll">
         <div class="right-row">
-          <div class="top-right-cell" v-for="day in weekDays">{{ day.text }}</div>
+          <div class="top-right-cell" :class="dateType" v-for="day in (dateType == 'month' ? monthDays : weekDays)">{{ day.text }}</div>
         </div>
       </div>
     </div>
@@ -60,9 +106,9 @@ const dataSource = {
       </div>
 
       <!-- 数据 -->
-      <div class="bottom right">
+      <div class="bottom right" @scroll="bottomRightScroll">
         <div class="right-row" v-for="hour in schoolHours">
-          <div class="bottom-right-cell" v-for="day in weekDays">{{ dataSource[hour.id][day.id] }}</div>
+          <div class="bottom-right-cell" :class="dateType" v-for="day in (dateType == 'month' ? monthDays : weekDays)">{{ dataSource[hour.id][day.id] }}</div>
         </div>
       </div>
     </div>
@@ -161,6 +207,9 @@ const dataSource = {
   height: 100%;
   width: calc(100% / 7);
 }
+.top-right-cell.month {
+  width: @cellWidth;
+}
 .bottom-left-cell {
   height: @cellHeight;
   width: @leftWidth;
@@ -168,5 +217,8 @@ const dataSource = {
 .bottom-right-cell {
   height: @cellHeight;
   width: calc(100% / 7);
+}
+.bottom-right-cell.month {
+  width: @cellWidth;
 }
 </style>
