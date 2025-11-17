@@ -95,7 +95,8 @@ function onClickMenu(menu) {
   flex-direction: row;
 }
 .page-container-wrap {
-  flex: auto 1 0;
+  flex: calc(100% - 180px) 1 0;
+  height: 100%;
 }
 // 菜单
 .page-side-wrap {
