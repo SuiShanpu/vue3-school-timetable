@@ -88,6 +88,8 @@ function onClickMenu(menu) {
 </template>
 
 <style lang='less' scoped>
+@sideWidth: 180px;
+
 .page-manage {
   width: 100%;
   height: 100%;
@@ -95,12 +97,12 @@ function onClickMenu(menu) {
   flex-direction: row;
 }
 .page-container-wrap {
-  flex: calc(100% - 180px) 1 0;
+  width: calc(100% - @sideWidth);
   height: 100%;
 }
 // 菜单
 .page-side-wrap {
-  flex: 180px 0 0;
+  width: @sideWidth;
   position: sticky;
   top: 0px;
   height: 100%;
